@@ -1,0 +1,9 @@
+{
+  "key.mixwaypoint.open": "Open Waypoints",
+  "key.mixwaypoint.create": "Create Waypoint",
+  "screen.mixwaypoint.waypoints": "Waypoints",
+  "screen.mixwaypoint.create": "Create Waypoint",
+  "gui.create": "Create",
+  "gui.create.cancel": "cancel",
+  "gui.back": "Back"
+}

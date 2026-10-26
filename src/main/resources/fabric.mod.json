@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "mixwaypoint",
+  "version": "${version}",
+  "name": "MixWaypoint",
+  "description": "create by mixplus",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/mixwaypoint/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.mixplus.mods.mixwaypoint.client.MixwaypointClient"
+    ],
+    "main": [
+      "com.mixplus.mods.mixwaypoint.Mixwaypoint"
+    ]
+  },
+  "mixins": [
+    "mixwaypoint.mixins.json",
+    {
+      "config": "mixwaypoint.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
