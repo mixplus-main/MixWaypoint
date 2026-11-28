@@ -6,6 +6,7 @@ import com.mixplus.mods.api.storage.WaypointStorage;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -14,8 +15,11 @@ public class WaypointManager {
     private final List<Waypoint> waypoints = new ArrayList<>();
     private final WaypointStorage storage;
 
-    public WaypointManager(WaypointStorage storage) {
+    private final Path path;
+
+    public WaypointManager(WaypointStorage storage, Path path) {
         this.storage = storage;
+        this.path = path;
     }
 
 
@@ -41,20 +45,15 @@ public class WaypointManager {
     }
 
     public void save() {
-        try {
-            storage.save(waypoints);
-        } catch (IOException e) {
-            throw new UncheckedIOException("Failed to save the waypoint.", e);
-        }
+        storage.setWaypoints(waypoints);
+        storage.save();
+
     }
 
     public void load() {
-        try {
-            waypoints.clear();
-            waypoints.addAll(storage.load());
-        } catch (IOException e) {
-            throw new UncheckedIOException("Failed to load waypoints.", e);
-        }
+        waypoints.clear();
+        waypoints.addAll(storage.getWaypoints());
+
     }
 
     public Optional<Waypoint> findByName(String name) {

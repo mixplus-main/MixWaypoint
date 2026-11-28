@@ -2,7 +2,7 @@ package com.mixplus.mods.api.model;
 
 public enum Dimension {
     OVERWORLD("Overworld", "minecraft:overworld"),
-    NETHER("Nether", "minecraft:overworld"),
+    NETHER("Nether", "minecraft:the_nether"),
     END("The End", "minecraft:the_end"),
     CUSTOM("Custom", null);
 

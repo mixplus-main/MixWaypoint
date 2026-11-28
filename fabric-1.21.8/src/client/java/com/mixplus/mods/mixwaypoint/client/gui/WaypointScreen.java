@@ -1,13 +1,14 @@
 package com.mixplus.mods.mixwaypoint.client.gui;
 
 import com.mixplus.mods.api.manager.WaypointManager;
+import com.mixplus.mods.api.model.Dimension;
 import com.mixplus.mods.api.model.Location;
 import com.mixplus.mods.api.model.Waypoint;
+import com.mixplus.mods.api.storage.SettingsStorage;
 import com.mixplus.mods.mixwaypoint.client.MixwaypointClient;
+
 import io.wispforest.owo.ui.base.BaseUIModelScreen;
-import io.wispforest.owo.ui.component.BoxComponent;
-import io.wispforest.owo.ui.component.ButtonComponent;
-import io.wispforest.owo.ui.component.LabelComponent;
+import io.wispforest.owo.ui.component.*;
 import io.wispforest.owo.ui.container.FlowLayout;
 import io.wispforest.owo.ui.core.Color;
 import io.wispforest.owo.ui.core.Surface;
@@ -22,9 +23,25 @@ import java.util.Map;
 
 public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
     private final WaypointManager waypointManager;
+    private final SettingsStorage settingsStorage;
 
     private FlowLayout waypointList;
     private final List<Waypoint> waypoints = new ArrayList<>();
+
+    private ButtonComponent overworldButton;
+    private ButtonComponent netherButton;
+    private ButtonComponent endButton;
+    private ButtonComponent customButton;
+
+    private Dimension filteredDimension = Dimension.OVERWORLD;
+
+    private SliderComponent markerSizeSlider;
+    private int markerSize = 3;
+
+    private ButtonComponent createButton;
+
+    private CheckboxComponent textShadowCheckbox;
+    private CheckboxComponent backgroundCheckbox;
 
     public WaypointScreen() {
         super(
@@ -39,12 +56,16 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
         this.waypointManager.load();
         this.waypoints.addAll(waypointManager.getAll());
 
+        this.settingsStorage = MixwaypointClient.getSettingsStorage();
+
 
     }
 
     @Override
     protected void build(FlowLayout rootComponent) {
         this.initializeComponents(rootComponent);
+        this.registerEvents();
+
 
     }
 
@@ -58,20 +79,89 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
 
         this.refreshWaypointList();
 
-
+        selectDimension(MixwaypointClient.getCurrentDimension());
     }
 
     private void initializeComponents(FlowLayout rootComponent) {
         rootComponent.surface(Surface.VANILLA_TRANSLUCENT);
 
         this.waypointList = rootComponent.childById(FlowLayout.class, "waypoint-list");
+
+        this.overworldButton = rootComponent.childById(ButtonComponent.class, "overworld-button");
+        this.netherButton = rootComponent.childById(ButtonComponent.class, "nether-button");
+        this.endButton = rootComponent.childById(ButtonComponent.class, "end-button");
+        this.customButton = rootComponent.childById(ButtonComponent.class, "custom-button");
+        this.markerSizeSlider = rootComponent.childById(SliderComponent.class, "marker-size-slider");
+
+
+        this.markerSize = settingsStorage.getMarkerSize();
+        this.markerSizeSlider.value((markerSize - 1) / 9.0);
+        this.markerSizeSlider.message(value ->
+                Text.literal("MarkerSize: " + markerSize)
+        );
+
+        this.createButton = rootComponent.childById(ButtonComponent.class, "create-button");
+
+        this.textShadowCheckbox = rootComponent.childById(CheckboxComponent.class, "text-shadow-checkbox");
+        this.backgroundCheckbox = rootComponent.childById(CheckboxComponent.class, "background-checkbox");
+
+        this.textShadowCheckbox.checked(settingsStorage.isTextShadow());
+        this.backgroundCheckbox.checked(settingsStorage.isBackground());
+
+    }
+
+    private void registerEvents() {
+        this.overworldButton.onPress(button -> selectDimension(Dimension.OVERWORLD));
+
+        this.netherButton.onPress(button -> selectDimension(Dimension.NETHER));
+
+        this.endButton.onPress(button -> selectDimension(Dimension.END));
+
+        this.customButton.onPress(button -> selectDimension(Dimension.CUSTOM));
+
+        this.markerSizeSlider.onChanged().subscribe(value -> {
+            markerSize = 1 + (int) Math.round(value * 9);
+            markerSizeSlider.message(size ->
+                    Text.literal("MarkerSize: " + markerSize)
+            );
+
+            settingsStorage.setMarkerSize(markerSize);
+
+            settingsStorage.save();
+
+        });
+
+        this.createButton.onPress(button -> MinecraftClient.getInstance().setScreen(new WaypointCreateScreen()));
+
+        this.textShadowCheckbox.onChanged(value -> {
+            settingsStorage.setTextShadow(value);
+            settingsStorage.save();
+
+        });
+
+        this.backgroundCheckbox.onChanged(value -> {
+            settingsStorage.setBackground(value);
+            settingsStorage.save();
+
+        });
+    }
+
+    private void selectDimension(Dimension dimension) {
+        this.filteredDimension = dimension;
+        this.refreshWaypointList();
     }
 
     private void refreshWaypointList() {
         this.waypointManager.load();
 
         this.waypoints.clear();
-        this.waypoints.addAll(waypointManager.getAll());
+        this.waypoints.addAll(
+                waypointManager.getAll().stream()
+                        .filter(waypoint ->
+                                waypoint.location().dimension() == filteredDimension
+                        )
+                        .toList()
+        );
 
 
         waypointList.clearChildren();

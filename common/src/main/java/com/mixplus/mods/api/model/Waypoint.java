@@ -4,6 +4,11 @@ public record Waypoint(
         String name,
         Location location,
         String color
-
 ) {
+    public int colorAsInt() {
+        return Integer.parseInt(
+                color.replace("#", ""),
+                16
+        ) | 0xFF000000;
+    }
 }

@@ -15,89 +15,40 @@
                             <text translate="true">screen.mixwaypoint.waypoints</text>
                         </label>
 
+                        <!-- Select Dimension -->
+                        <flow-layout direction="horizontal">
+
+                            <children>
+
+                                <button id="overworld-button">
+                                    <text>Overworld</text>
+                                </button>
+
+                                <button id="nether-button">
+                                    <text>Nether</text>
+                                </button>
+
+                                <button id="end-button">
+                                    <text>The End</text>
+                                </button>
+
+                                <button id="custom-button">
+                                    <text>Custom</text>
+                                </button>
+
+                            </children>
+
+                        </flow-layout>
+
+                        <!-- Waypoint List -->
                         <scroll direction="vertical">
 
                             <flow-layout direction="vertical" id="waypoint-list">
 
                                 <children>
-
-                                    <!-- Template -->
-<!--                                    <flow-layout direction="horizontal">-->
-
-<!--                                        <children>-->
-
-<!--                                            <box>-->
-
-<!--                                                <color>#27F130</color>-->
-
-<!--                                                <sizing>-->
-<!--                                                    <horizontal method="fixed">20</horizontal>-->
-<!--                                                    <vertical method="fixed">20</vertical>-->
-<!--                                                </sizing>-->
-<!--                                                <fill>true</fill>-->
-
-<!--                                                <margins>-->
-<!--                                                    <top>2</top>-->
-<!--                                                </margins>-->
-
-<!--                                            </box>-->
-
-<!--                                            <label>-->
-<!--                                                <text>Test Waypoint</text>-->
-
-<!--                                                <sizing>-->
-<!--                                                    <vertical method="fixed">15</vertical>-->
-<!--                                                </sizing>-->
-<!--                                                <margins>-->
-<!--                                                    <left>5</left>-->
-<!--                                                    <top>7</top>-->
-<!--                                                </margins>-->
-
-<!--                                            </label>-->
-
-<!--                                            <button>-->
-
-<!--                                                <text>Teleport</text>-->
-<!--                                                <margins>-->
-<!--                                                    <left>155</left>-->
-<!--                                                    <top>2</top>-->
-<!--                                                </margins>-->
-
-<!--                                            </button>-->
-
-<!--                                            <button>-->
-<!--                                                <text>Edit</text>-->
-
-<!--                                                <margins>-->
-<!--                                                    <top>2</top>-->
-<!--                                                </margins>-->
-<!--                                            </button>-->
-
-<!--                                            <button>-->
-<!--                                                <text>Delete</text>-->
-
-<!--                                                <margins>-->
-<!--                                                    <top>2</top>-->
-<!--                                                </margins>-->
-<!--                                            </button>-->
-
-<!--                                        </children>-->
-
-<!--                                        <surface>-->
-<!--                                            <panel dark="true"/>-->
-<!--                                        </surface>-->
-
-<!--                                        <padding>-->
-<!--                                            <all>5</all>-->
-<!--                                        </padding>-->
-
-<!--                                    </flow-layout>-->
-
-
                                 </children>
 
                             </flow-layout>
-
 
                             <sizing>
                                 <vertical method="fill">50</vertical>
@@ -105,6 +56,65 @@
                             </sizing>
 
                         </scroll>
+
+
+                        <flow-layout direction="horizontal">
+                            <children>
+
+                                <button id="create-button">
+                                    <text>Create</text>
+                                </button>
+
+                                <slider id="marker-size-slider">
+
+                                    <text>MarkerSize</text>
+                                    <value>3</value>
+                                    <active>true</active>
+                                    <sizing>
+                                        <horizontal method="fill">20</horizontal>
+                                        <vertical method="fixed">20</vertical>
+                                    </sizing>
+
+                                </slider>
+
+                                <checkbox id="text-shadow-checkbox">
+                                    <text>TextShadow</text>
+                                    <checked>true</checked>
+                                    <active>true</active>
+
+                                    <sizing>
+                                        <horizontal method="fill">9</horizontal>
+                                        <vertical method="fixed">20</vertical>
+                                    </sizing>
+
+                                    <margins>
+                                        <top>2</top>
+                                    </margins>
+
+                                </checkbox>
+
+                                <checkbox id="background-checkbox">
+                                    <text>Background</text>
+                                    <checked>false</checked>
+                                    <active>true</active>
+                                    <sizing>
+                                        <horizontal method="fill">9</horizontal>
+                                        <vertical method="fixed">20</vertical>
+                                    </sizing>
+
+                                    <margins>
+                                        <top>2</top>
+                                    </margins>
+
+                                </checkbox>
+
+                            </children>
+
+                            <surface>
+                                <panel dark="true"/>
+                            </surface>
+
+                        </flow-layout>
 
                     </children>
 
@@ -211,4 +221,5 @@
         </template>
 
     </templates>
+
 </owo-ui>
