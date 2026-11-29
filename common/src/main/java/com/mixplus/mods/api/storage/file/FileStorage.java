@@ -1,10 +1,8 @@
-package com.mixplus.mods.mixwaypoint.client.storage;
+package com.mixplus.mods.api.storage.file;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonParseException;
-import com.google.gson.reflect.TypeToken;
-import com.mixplus.mods.api.model.Waypoint;
+
 import com.mixplus.mods.api.storage.Storage;
 
 import java.io.IOException;

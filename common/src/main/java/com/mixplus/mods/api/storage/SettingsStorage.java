@@ -15,10 +15,18 @@ public interface SettingsStorage  extends Storage<Map<String, Object>> {
 
     void setBackground(boolean value);
 
+    void setDoubleClickInterval(long ms);
+
+    void setEnabled(boolean value);
+
 
     int getMarkerSize();
 
     boolean isTextShadow();
 
     boolean isBackground();
+
+    long getDoubleClickInterval();
+
+    boolean isEnabled();
 }

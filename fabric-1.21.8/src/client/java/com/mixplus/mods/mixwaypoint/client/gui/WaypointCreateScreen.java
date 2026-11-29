@@ -316,7 +316,8 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
                             yaw
 
                     ),
-                    selectedColor.asHexString(false)
+                    selectedColor.asHexString(false),
+                    true
             );
 
             this.waypointManager.add(waypoint);

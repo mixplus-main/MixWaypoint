@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.*;
 import net.minecraft.util.Identifier;
@@ -32,6 +33,10 @@ public class WaypointHudRenderer {
             DrawContext context,
             RenderTickCounter renderTickCounter
     ) {
+        if (!settingsStorage.isEnabled()) {
+            return;
+        }
+
         MinecraftClient client = MinecraftClient.getInstance();
 
         if (client.player == null || client.world == null) {
@@ -44,6 +49,10 @@ public class WaypointHudRenderer {
         int markerSize = settingsStorage.getMarkerSize();
 
         for (Waypoint waypoint : waypointManager.getAll()) {
+            if (!waypoint.enabled()) {
+                continue;
+            }
+
             if (waypoint.location().dimension() != MixwaypointClient.getCurrentDimension()) {
                 continue;
             }
@@ -92,56 +101,113 @@ public class WaypointHudRenderer {
             int centerX = (int) screenPos.x;
             int centerY = (int) screenPos.y;
 
-
-            context.fill(
-                    centerX - markerSize / 2,
-                    centerY - markerSize / 2,
-                    centerX - markerSize / 2 + markerSize,
-                    centerY - markerSize / 2 + markerSize,
-                    0xFFFFFFFF
+            renderMarker(
+                    context,
+                    centerX,
+                    centerY,
+                    markerSize
             );
 
 
-
-            int boxX = Math.min(centerX - width / 2, 89440);//int boxX = centerX - width / 2;
-            int boxY = Math.min(centerY + 6, 89440);//int boxY = centerY + 6;
+            int boxX = Math.min(centerX - width / 2, 89440);
+            int boxY = Math.min(centerY + 6, 89440);
 
             boolean background = settingsStorage.isBackground();
             boolean textShadow = settingsStorage.isTextShadow();
 
             int color = waypoint.colorAsInt();
             if (background) {
-                context.fill(
+                renderBackground(
+                        context,
                         boxX,
                         boxY,
-                        boxX + width,
-                        boxY + height,
-                        waypoint.colorAsInt()
+                        width,
+                        height,
+                        color
                 );
                 color = 0xFFFFFFFF;
             }
 
-            context.drawText(
+            renderInfo(
+                    context,
                     client.textRenderer,
-                    waypoint.name(),
-                    boxX + scaledPadding,
-                    boxY + scaledPadding,
-                    color,
-                    textShadow
-            );
-
-
-            context.drawText(
-                    client.textRenderer,
+                    name,
                     distanceText,
-                    boxX + scaledPadding,
-                    boxY + scaledPadding + scaledLineHeight,
+                    boxX,
+                    boxY,
+                    scaledPadding,
+                    scaledLineHeight,
                     color,
                     textShadow
             );
 
 
         }
+    }
+
+    private static void renderMarker(
+            DrawContext context,
+            int centerX,
+            int centerY,
+            int markerSize
+    ) {
+        context.fill(
+                centerX - markerSize / 2,
+                centerY - markerSize / 2,
+                centerX - markerSize / 2 + markerSize,
+                centerY - markerSize / 2 + markerSize,
+                0xFFFFFFFF
+        );
+
+    }
+
+    private static void renderBackground(
+            DrawContext context,
+            int boxX,
+            int boxY,
+            int width,
+            int height,
+            int color
+    ) {
+        context.fill(
+                boxX,
+                boxY,
+                boxX + width,
+                boxY + height,
+                color
+        );
+    }
+
+    private static void renderInfo(
+            DrawContext context,
+            TextRenderer textRenderer,
+            String name,
+            String distance,
+            int boxX,
+            int boxY,
+            int scaledPadding,
+            int scaledLineHeight,
+            int color,
+            boolean shadow
+    ) {
+        context.drawText(
+                textRenderer,
+                name,
+                boxX + scaledPadding,
+                boxY + scaledPadding,
+                color,
+                shadow
+        );
+
+
+        context.drawText(
+                textRenderer,
+                distance,
+                boxX + scaledPadding,
+                boxY + scaledPadding + scaledLineHeight,
+                color,
+                shadow
+        );
     }
 
 

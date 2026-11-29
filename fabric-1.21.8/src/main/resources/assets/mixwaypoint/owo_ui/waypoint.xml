@@ -36,6 +36,17 @@
                                     <text>Custom</text>
                                 </button>
 
+                                <checkbox id="view-enabled-checkbox">
+                                    <text>Enabled</text>
+                                    <checked>true</checked>
+                                    <active>true</active>
+
+                                    <margins>
+                                        <top>1</top>
+                                        <left>120</left>
+                                    </margins>
+                                </checkbox>
+
                             </children>
 
                         </flow-layout>
@@ -57,7 +68,7 @@
 
                         </scroll>
 
-
+                        <!-- Last menu -->
                         <flow-layout direction="horizontal">
                             <children>
 
@@ -71,7 +82,7 @@
                                     <value>3</value>
                                     <active>true</active>
                                     <sizing>
-                                        <horizontal method="fill">20</horizontal>
+                                        <horizontal method="fill">17</horizontal>
                                         <vertical method="fixed">20</vertical>
                                     </sizing>
 
@@ -166,7 +177,7 @@
                         <text>Test Waypoint</text>
 
                         <sizing>
-                            <horizontal method="fill">60</horizontal>
+                            <horizontal method="fill">55</horizontal>
                         </sizing>
                         <margins>
                             <left>5</left>
@@ -201,6 +212,17 @@
                             <top>2</top>
                         </margins>
                     </button>
+
+                    <checkbox id="enabled">
+                        <checked>true</checked>
+                        <active>true</active>
+
+                        <margins>
+                            <top>2</top>
+                            <left>2</left>
+                        </margins>
+
+                    </checkbox>
 
                 </children>
 

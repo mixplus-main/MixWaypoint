@@ -1,7 +1,6 @@
-package com.mixplus.mods.mixwaypoint.client.storage;
+package com.mixplus.mods.api.storage.file;
 
 import com.google.gson.reflect.TypeToken;
-import com.mixplus.mods.api.model.Waypoint;
 import com.mixplus.mods.api.storage.SettingsStorage;
 
 import java.io.IOException;
@@ -9,7 +8,6 @@ import java.io.UncheckedIOException;
 import java.lang.reflect.Type;
 import java.nio.file.Path;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class FileSettingsStorage extends FileStorage<Map<String, Object>> implements SettingsStorage {
@@ -66,6 +64,19 @@ public class FileSettingsStorage extends FileStorage<Map<String, Object>> implem
     }
 
     @Override
+    public void setDoubleClickInterval(long ms) {
+        settings.put("doubleClickInterval", ms);
+
+    }
+
+    @Override
+    public void setEnabled(boolean value) {
+        settings.put("enabled", value);
+
+    }
+
+
+    @Override
     public int getMarkerSize() {
         return ((Number) settings.getOrDefault("markerSize", 3)).intValue();
     }
@@ -78,5 +89,15 @@ public class FileSettingsStorage extends FileStorage<Map<String, Object>> implem
     @Override
     public boolean isBackground() {
         return (boolean) settings.getOrDefault("background", false);
+    }
+
+    @Override
+    public long getDoubleClickInterval() {
+        return ((Number) settings.getOrDefault("doubleClickInterval", 500)).longValue();
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return (boolean) settings.getOrDefault("enabled", true);
     }
 }

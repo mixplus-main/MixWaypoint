@@ -16,10 +16,13 @@ import io.wispforest.owo.ui.core.Surface;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
 public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
     private final WaypointManager waypointManager;
@@ -32,6 +35,8 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
     private ButtonComponent netherButton;
     private ButtonComponent endButton;
     private ButtonComponent customButton;
+
+    private CheckboxComponent viewEnabledCheckbox;
 
     private Dimension filteredDimension = Dimension.OVERWORLD;
 
@@ -93,6 +98,7 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
         this.customButton = rootComponent.childById(ButtonComponent.class, "custom-button");
         this.markerSizeSlider = rootComponent.childById(SliderComponent.class, "marker-size-slider");
 
+        this.viewEnabledCheckbox = rootComponent.childById(CheckboxComponent.class, "view-enabled-checkbox");
 
         this.markerSize = settingsStorage.getMarkerSize();
         this.markerSizeSlider.value((markerSize - 1) / 9.0);
@@ -105,6 +111,7 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
         this.textShadowCheckbox = rootComponent.childById(CheckboxComponent.class, "text-shadow-checkbox");
         this.backgroundCheckbox = rootComponent.childById(CheckboxComponent.class, "background-checkbox");
 
+        this.viewEnabledCheckbox.checked(settingsStorage.isEnabled());
         this.textShadowCheckbox.checked(settingsStorage.isTextShadow());
         this.backgroundCheckbox.checked(settingsStorage.isBackground());
 
@@ -118,6 +125,12 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
         this.endButton.onPress(button -> selectDimension(Dimension.END));
 
         this.customButton.onPress(button -> selectDimension(Dimension.CUSTOM));
+
+        this.viewEnabledCheckbox.onChanged(value -> {
+            settingsStorage.setEnabled(value);
+            settingsStorage.save();
+
+        });
 
         this.markerSizeSlider.onChanged().subscribe(value -> {
             markerSize = 1 + (int) Math.round(value * 9);
@@ -204,12 +217,36 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
             row.childById(ButtonComponent.class, "edit-button");
 
 
+            AtomicLong lastDeleteButtonClick = new AtomicLong(0);
             row.childById(ButtonComponent.class, "delete-button")
                     .onPress(button -> {
+                        long doubleClickInterval = settingsStorage.getDoubleClickInterval();
+                        long now = System.currentTimeMillis();
+                        long last = lastDeleteButtonClick.get();
+
+                        if (last == 0 || now - last > doubleClickInterval) {
+                            lastDeleteButtonClick.set(now);
+                            return;
+                        }
+
+                        lastDeleteButtonClick.set(0);
+
+
+
+
                         waypointManager.remove(waypoint);
                         waypointManager.save();
                         this.refreshWaypointList();
+                        lastDeleteButtonClick.set(System.currentTimeMillis());
                     });
+
+            row.childById(CheckboxComponent.class, "enabled")
+                    .onChanged(value -> {
+                        waypointManager.setEnabled(waypoint.name(), value);
+                        waypointManager.save();
+
+                    })
+                    .checked(waypoint.enabled());
 
 
 

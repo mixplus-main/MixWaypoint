@@ -1,4 +1,4 @@
-package com.mixplus.mods.mixwaypoint.client.storage;
+package com.mixplus.mods.api.storage.file;
 
 import com.google.gson.reflect.TypeToken;
 import com.mixplus.mods.api.model.Waypoint;

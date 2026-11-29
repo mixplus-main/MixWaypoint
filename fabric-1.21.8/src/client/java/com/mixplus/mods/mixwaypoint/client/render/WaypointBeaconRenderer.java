@@ -12,6 +12,9 @@ import net.minecraft.util.math.Vec3d;
 public class WaypointBeaconRenderer {
 
     public static void render(WorldRenderContext context, Waypoint waypoint) {
+        if (!waypoint.enabled()) {
+            return;
+        }
         MinecraftClient client = MinecraftClient.getInstance();
 
         if (client.player == null || client.world == null) return;

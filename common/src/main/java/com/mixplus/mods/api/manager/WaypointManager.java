@@ -15,13 +15,24 @@ public class WaypointManager {
     private final List<Waypoint> waypoints = new ArrayList<>();
     private final WaypointStorage storage;
 
-    private final Path path;
 
-    public WaypointManager(WaypointStorage storage, Path path) {
+    public WaypointManager(WaypointStorage storage) {
         this.storage = storage;
-        this.path = path;
+
     }
 
+
+    public void save() {
+        storage.setWaypoints(waypoints);
+        storage.save();
+
+    }
+
+    public void load() {
+        waypoints.clear();
+        waypoints.addAll(storage.getWaypoints());
+
+    }
 
     public void add(Waypoint waypoint) {
         waypoints.removeIf(existing ->
@@ -44,18 +55,6 @@ public class WaypointManager {
         return List.copyOf(waypoints);
     }
 
-    public void save() {
-        storage.setWaypoints(waypoints);
-        storage.save();
-
-    }
-
-    public void load() {
-        waypoints.clear();
-        waypoints.addAll(storage.getWaypoints());
-
-    }
-
     public Optional<Waypoint> findByName(String name) {
         return waypoints.stream()
                 .filter(waypoint -> waypoint.name().equals(name))
@@ -73,12 +72,11 @@ public class WaypointManager {
         Waypoint updated = new Waypoint(
                 newName,
                 old.location(),
-                old.color()
+                old.color(),
+                old.enabled()
         );
 
-        removeByName(currentName);
-        add(updated);
-        return true;
+        return this.update(old, updated);
     }
 
     public boolean recolor(String name, String newColor) {
@@ -88,15 +86,14 @@ public class WaypointManager {
         }
 
         Waypoint old = optional.get();
-
         Waypoint updated = new Waypoint(
                 old.name(),
                 old.location(),
-                newColor
+                newColor,
+                old.enabled()
         );
 
-        add(updated);
-        return true;
+        return this.update(old, updated);
     }
 
     public boolean relocate(String name, Location location) {
@@ -109,9 +106,36 @@ public class WaypointManager {
         Waypoint updated = new Waypoint(
                 old.name(),
                 location,
-                old.color()
+                old.color(),
+                old.enabled()
         );
+        return this.update(old, updated);
+    }
+
+    public boolean setEnabled(String name, boolean enabled) {
+        Optional<Waypoint> optional = findByName(name);
+
+        if (optional.isEmpty()) {
+            return false;
+        }
+
+
+        Waypoint old = optional.get();
+        Waypoint updated = new Waypoint(
+                old.name(),
+                old.location(),
+                old.color(),
+                enabled
+        );
+
+
+        return this.update(old, updated);
+    }
+
+    public boolean update(Waypoint old, Waypoint updated) {
+        removeByName(old.name());
         add(updated);
+
         return true;
     }
 }
