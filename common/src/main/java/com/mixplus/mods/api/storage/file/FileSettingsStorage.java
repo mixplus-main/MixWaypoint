@@ -93,7 +93,7 @@ public class FileSettingsStorage extends FileStorage<Map<String, Object>> implem
 
     @Override
     public long getDoubleClickInterval() {
-        return ((Number) settings.getOrDefault("doubleClickInterval", 500)).longValue();
+        return ((Number) settings.getOrDefault("doubleClickInterval", 300)).longValue();
     }
 
     @Override

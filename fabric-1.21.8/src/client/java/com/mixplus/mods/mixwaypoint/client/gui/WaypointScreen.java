@@ -88,7 +88,6 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
     }
 
     private void initializeComponents(FlowLayout rootComponent) {
-        rootComponent.surface(Surface.VANILLA_TRANSLUCENT);
 
         this.waypointList = rootComponent.childById(FlowLayout.class, "waypoint-list");
 
@@ -214,7 +213,11 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
                     });
 
 
-            row.childById(ButtonComponent.class, "edit-button");
+            row.childById(ButtonComponent.class, "edit-button")
+                    .onPress(button -> {
+                        MinecraftClient client = MinecraftClient.getInstance();
+                        client.setScreen(new WaypointEditScreen(waypoint));
+                    });
 
 
             AtomicLong lastDeleteButtonClick = new AtomicLong(0);

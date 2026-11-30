@@ -5,260 +5,29 @@
 
             <children>
 
-                <label>
-                    <text translate="true">screen.mixwaypoint.create</text>
-                </label>
-
-                <!-- Name -->
-                <flow-layout direction="vertical">
+                <flow-layout direction="vertical" id="main-layout">
 
                     <children>
 
-                        <label>
-                            <text> Name</text>
+                        <label id="title-label">
+                            <text translate="true">screen.mixwaypoint.create</text>
+
+                            <margins>
+                                <top>6</top>
+                                <left>6</left>
+                            </margins>
                         </label>
 
-                        <text-box id="waypoint-name">
-
-                            <sizing>
-                                <horizontal method="fixed">150</horizontal>
-                                <vertical method="fixed">20</vertical>
-                            </sizing>
-
-                            <padding>
-                                <all>5</all>
-                            </padding>
-
-                        </text-box>
-
-                    </children>
-
-                    <margins>
-                        <all>5</all>
-                    </margins>
-
-                </flow-layout>
-
-                <!-- Dimension -->
-                <flow-layout direction="vertical">
-
-                    <children>
-
-                        <label>
-                            <text> Dimension</text>
-                        </label>
-
-                        <button id="selected-dimension">
-                            <text>Overworld ▽</text>
-                            <sizing>
-                                <horizontal method="fixed">150</horizontal>
-                                <vertical method="fixed">20</vertical>
-                            </sizing>
-
-                            <padding>
-                                <all>5</all>
-                            </padding>
-                        </button>
-
-                    </children>
-
-                    <margins>
-                        <all>5</all>
-                    </margins>
-
-                </flow-layout>
-
-                <!-- Coordinates -->
-                <flow-layout direction="vertical">
-
-                    <children>
-
-                        <label>
-                            <text> Coordinates</text>
-                        </label>
-
-                        <!-- XB, YB, ZB -->
-                        <flow-layout direction="horizontal">
+                        <!-- Name -->
+                        <flow-layout direction="vertical">
 
                             <children>
 
-                                <text-box id="coordinate-x">
+                                <label>
+                                    <text> Name</text>
+                                </label>
 
-                                    <text>X:</text>
-
-                                    <sizing>
-                                        <horizontal method="fixed">49</horizontal>
-                                        <vertical method="fixed">20</vertical>
-                                    </sizing>
-
-                                    <padding>
-                                        <all>5</all>
-                                    </padding>
-
-                                </text-box>
-
-                                <text-box id="coordinate-y">
-
-                                    <text>Y:</text>
-
-                                    <sizing>
-                                        <horizontal method="fixed">49</horizontal>
-                                        <vertical method="fixed">20</vertical>
-                                    </sizing>
-
-                                    <padding>
-                                        <all>5</all>
-                                    </padding>
-
-                                </text-box>
-
-                                <text-box id="coordinate-z">
-
-                                    <text>Z:</text>
-
-                                    <sizing>
-                                        <horizontal method="fixed">49</horizontal>
-                                        <vertical method="fixed">20</vertical>
-                                    </sizing>
-
-                                    <padding>
-                                        <all>5</all>
-                                    </padding>
-
-                                </text-box>
-
-                            </children>
-
-                        </flow-layout>
-
-                    </children>
-
-                    <margins>
-                        <all>5</all>
-                    </margins>
-
-                </flow-layout>
-
-                <!-- Pitch -->
-                <flow-layout direction="vertical">
-
-                    <children>
-
-                        <label>
-                            <text> Pitch</text>
-                        </label>
-
-                        <flow-layout direction="horizontal">
-
-                            <children>
-
-                                <text-box id="pitch-input">
-
-                                    <text>pitch</text>
-
-                                    <sizing>
-                                        <horizontal method="fixed">75</horizontal>
-                                        <vertical method="fixed">20</vertical>
-                                    </sizing>
-
-                                    <padding>
-                                        <all>5</all>
-                                    </padding>
-
-                                </text-box>
-
-                                <text-box id="yaw-input">
-
-                                    <text>yaw</text>
-
-                                    <sizing>
-                                        <horizontal method="fixed">75</horizontal>
-                                        <vertical method="fixed">20</vertical>
-                                    </sizing>
-
-                                    <padding>
-                                        <all>5</all>
-                                    </padding>
-
-                                </text-box>
-
-                            </children>
-
-                        </flow-layout>
-
-                    </children>
-
-                    <margins>
-                        <all>5</all>
-                    </margins>
-
-                </flow-layout>
-
-                <!-- Color -->
-                <flow-layout direction="vertical">
-
-                    <children>
-
-                        <label>
-                            <text> Color</text>
-                        </label>
-                        
-                        <flow-layout direction="horizontal">
-
-                            <children>
-
-                                <box id="color-view">
-
-                                    <sizing>
-
-                                        <horizontal method="fixed">20</horizontal>
-                                        <vertical method="fixed">20</vertical>
-
-                                    </sizing>
-
-                                    <color>#55AAFF</color>
-                                    <fill>true</fill>
-
-                                </box>
-
-                                <text-box id="color-code">
-
-                                    <text>#55AAFF</text>
-
-                                    <sizing>
-                                        <horizontal method="fixed">78</horizontal>
-                                        <vertical method="fixed">20</vertical>
-                                    </sizing>
-
-                                    <padding>
-                                        <all>5</all>
-                                    </padding>
-
-                                </text-box>
-
-                                <button id="color-random">
-                                    <text>Random</text>
-                                    <sizing>
-                                        <horizontal method="fixed">50</horizontal>
-                                        <vertical method="fixed">20</vertical>
-                                    </sizing>
-
-                                    <padding>
-                                        <all>5</all>
-                                    </padding>
-                                </button>
-
-                            </children>
-
-                        </flow-layout>
-
-                        <flow-layout direction="horizontal">
-
-                            <children>
-
-                                <button id="open-picker">
-
-                                    <text>Open Picker</text>
+                                <text-box id="waypoint-name">
 
                                     <sizing>
                                         <horizontal method="fixed">150</horizontal>
@@ -269,17 +38,298 @@
                                         <all>5</all>
                                     </padding>
 
+                                </text-box>
+
+                            </children>
+
+                            <margins>
+                                <all>5</all>
+                            </margins>
+
+                        </flow-layout>
+
+                        <!-- Dimension -->
+                        <flow-layout direction="vertical">
+
+                            <children>
+
+                                <label>
+                                    <text> Dimension</text>
+                                </label>
+
+                                <button id="selected-dimension">
+                                    <text>Overworld ▽</text>
+                                    <sizing>
+                                        <horizontal method="fixed">150</horizontal>
+                                        <vertical method="fixed">20</vertical>
+                                    </sizing>
+
+                                    <padding>
+                                        <all>5</all>
+                                    </padding>
                                 </button>
 
                             </children>
 
+                            <margins>
+                                <all>5</all>
+                            </margins>
+
                         </flow-layout>
+
+                        <!-- Coordinates -->
+                        <flow-layout direction="vertical">
+
+                            <children>
+
+                                <label>
+                                    <text> Coordinates</text>
+                                </label>
+
+                                <!-- XB, YB, ZB -->
+                                <flow-layout direction="horizontal">
+
+                                    <children>
+
+                                        <text-box id="coordinate-x">
+
+                                            <text>X:</text>
+
+                                            <sizing>
+                                                <horizontal method="fixed">49</horizontal>
+                                                <vertical method="fixed">20</vertical>
+                                            </sizing>
+
+                                            <padding>
+                                                <all>5</all>
+                                            </padding>
+
+                                        </text-box>
+
+                                        <text-box id="coordinate-y">
+
+                                            <text>Y:</text>
+
+                                            <sizing>
+                                                <horizontal method="fixed">49</horizontal>
+                                                <vertical method="fixed">20</vertical>
+                                            </sizing>
+
+                                            <padding>
+                                                <all>5</all>
+                                            </padding>
+
+                                        </text-box>
+
+                                        <text-box id="coordinate-z">
+
+                                            <text>Z:</text>
+
+                                            <sizing>
+                                                <horizontal method="fixed">49</horizontal>
+                                                <vertical method="fixed">20</vertical>
+                                            </sizing>
+
+                                            <padding>
+                                                <all>5</all>
+                                            </padding>
+
+                                        </text-box>
+
+                                    </children>
+
+                                </flow-layout>
+
+                            </children>
+
+                            <margins>
+                                <all>5</all>
+                            </margins>
+
+                        </flow-layout>
+
+                        <!-- Pitch -->
+                        <flow-layout direction="vertical">
+
+                            <children>
+
+                                <label>
+                                    <text> Pitch</text>
+                                </label>
+
+                                <flow-layout direction="horizontal">
+
+                                    <children>
+
+                                        <text-box id="pitch-input">
+
+                                            <text>pitch</text>
+
+                                            <sizing>
+                                                <horizontal method="fixed">75</horizontal>
+                                                <vertical method="fixed">20</vertical>
+                                            </sizing>
+
+                                            <padding>
+                                                <all>5</all>
+                                            </padding>
+
+                                        </text-box>
+
+                                        <text-box id="yaw-input">
+
+                                            <text>yaw</text>
+
+                                            <sizing>
+                                                <horizontal method="fixed">75</horizontal>
+                                                <vertical method="fixed">20</vertical>
+                                            </sizing>
+
+                                            <padding>
+                                                <all>5</all>
+                                            </padding>
+
+                                        </text-box>
+
+                                    </children>
+
+                                </flow-layout>
+
+                            </children>
+
+                            <margins>
+                                <all>5</all>
+                            </margins>
+
+                        </flow-layout>
+
+                        <!-- Color -->
+                        <flow-layout direction="vertical">
+
+                            <children>
+
+                                <label>
+                                    <text> Color</text>
+                                </label>
+
+                                <flow-layout direction="horizontal">
+
+                                    <children>
+
+                                        <box id="color-view">
+
+                                            <sizing>
+
+                                                <horizontal method="fixed">20</horizontal>
+                                                <vertical method="fixed">20</vertical>
+
+                                            </sizing>
+
+                                            <color>#55AAFF</color>
+                                            <fill>true</fill>
+
+                                        </box>
+
+                                        <text-box id="color-code">
+
+                                            <text>#55AAFF</text>
+
+                                            <sizing>
+                                                <horizontal method="fixed">78</horizontal>
+                                                <vertical method="fixed">20</vertical>
+                                            </sizing>
+
+                                            <padding>
+                                                <all>5</all>
+                                            </padding>
+
+                                        </text-box>
+
+                                        <button id="color-random-button">
+                                            <text>Random</text>
+                                            <sizing>
+                                                <horizontal method="fixed">50</horizontal>
+                                                <vertical method="fixed">20</vertical>
+                                            </sizing>
+
+                                            <padding>
+                                                <all>5</all>
+                                            </padding>
+                                        </button>
+
+                                    </children>
+
+                                </flow-layout>
+
+                                <flow-layout direction="horizontal">
+
+                                    <children>
+
+                                        <button id="open-picker">
+
+                                            <text>Open Picker</text>
+
+                                            <sizing>
+                                                <horizontal method="fixed">150</horizontal>
+                                                <vertical method="fixed">20</vertical>
+                                            </sizing>
+
+                                            <padding>
+                                                <all>5</all>
+                                            </padding>
+
+                                        </button>
+
+                                    </children>
+
+                                </flow-layout>
+
+                            </children>
+
+                            <margins>
+                                <all>5</all>
+                            </margins>
+
+                        </flow-layout>
+
+                        <!-- Create Button -->
+                        <button id="create-button">
+                            <text>Create</text>
+
+                            <sizing>
+                                <horizontal method="fixed">150</horizontal>
+                                <vertical method="fixed">20</vertical>
+                            </sizing>
+
+                            <padding>
+                                <all>10</all>
+                            </padding>
+
+                            <margins>
+                                <all>5</all>
+                            </margins>
+                        </button>
+
+                        <!-- Color Picker ok Button -->
+                        <button id="color-picker-ok">
+
+                            <text>Ok</text>
+
+                            <sizing>
+                                <horizontal method="fixed">200</horizontal>
+                                <vertical method="fixed">20</vertical>
+                            </sizing>
+
+                            <padding>
+                                <all>5</all>
+                            </padding>
+                        </button>
 
                     </children>
 
-                    <margins>
-                        <all>5</all>
-                    </margins>
+                    <surface>
+                        <panel dark="true"/>
+                    </surface>
 
                 </flow-layout>
 
@@ -349,39 +399,11 @@
 
                 </flow-layout>
 
-                <!-- Create Button -->
-                <button id="create-button">
-                    <text>Create</text>
-
-                    <sizing>
-                        <horizontal method="fixed">150</horizontal>
-                        <vertical method="fixed">20</vertical>
-                    </sizing>
-
-                    <padding>
-                        <all>10</all>
-                    </padding>
-
-                    <margins>
-                        <all>5</all>
-                    </margins>
-                </button>
-
-                <button id="ok-button">
-
-                    <text>Ok</text>
-
-                    <sizing>
-                        <horizontal method="fixed">200</horizontal>
-                        <vertical method="fixed">20</vertical>
-                    </sizing>
-
-                    <padding>
-                        <all>5</all>
-                    </padding>
-                </button>
-
             </children>
+
+            <surface>
+                <vanilla-translucent/>
+            </surface>
 
             <horizontal-alignment>center</horizontal-alignment>
             <vertical-alignment>center</vertical-alignment>

@@ -45,7 +45,7 @@ public class FileWaypointStorage extends FileStorage<List<Waypoint>> implements 
     }
 
     @Override
-    public void setWaypoints(List<Waypoint> waypoints) {
+    public void setWaypoints(Set<Waypoint> waypoints) {
         this.waypoints = new ArrayList<>(waypoints);
     }
 

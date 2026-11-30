@@ -8,6 +8,7 @@ import com.mixplus.mods.api.model.Dimension;
 import com.mixplus.mods.api.model.Location;
 import com.mixplus.mods.api.model.Waypoint;
 import com.mixplus.mods.mixwaypoint.client.MixwaypointClient;
+import com.mixplus.mods.mixwaypoint.client.util.ColorUtils;
 import io.wispforest.owo.ui.base.BaseUIModelScreen;
 import io.wispforest.owo.ui.component.*;
 import io.wispforest.owo.ui.container.Containers;
@@ -16,7 +17,6 @@ import io.wispforest.owo.ui.container.OverlayContainer;
 import io.wispforest.owo.ui.core.Color;
 import io.wispforest.owo.ui.core.Positioning;
 import io.wispforest.owo.ui.core.Sizing;
-import io.wispforest.owo.ui.core.Surface;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -29,43 +29,44 @@ import java.util.concurrent.ThreadLocalRandom;
 public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
     private final WaypointManager waypointManager;
 
-    // Root
-    private ButtonComponent okButton;
+    private FlowLayout mainLayout;
 
-    // Name
+
+    //Name
     private TextBoxComponent waypointName;
 
-    // Coordinates
+    //Coordinates
     private TextBoxComponent coordinatesX;
     private TextBoxComponent coordinatesY;
     private TextBoxComponent coordinatesZ;
 
-    // Pitch
+    //direction
     private TextBoxComponent pitchTextBox;
-    private TextBoxComponent yawBTextBox;
+    private TextBoxComponent yawTextBox;
 
-    // Dimension
-    private Dimension dimension = Dimension.OVERWORLD;
+    //Dimension
     private boolean dimensionListVisible = false;
+    private Dimension dimension = Dimension.OVERWORLD;
     private FlowLayout dimensionOptions;
     private ButtonComponent selectedDimension;
 
-    // Dimension Options
     private ButtonComponent overworld;
     private ButtonComponent nether;
     private ButtonComponent end;
     private ButtonComponent custom;
 
-    // Color
-    private boolean colorPickerVisible = false;
+    //Color
+    private Color selectedColor;
     private TextBoxComponent colorCodeTextBox;
     private BoxComponent colorView;
     private ButtonComponent colorRandomButton;
+    private ButtonComponent openPicker;
+
+    //Color Layout
     private FlowLayout colorPopup;
     private ColorPickerComponent colorPicker;
+    private ButtonComponent colorPickerOk;
     private OverlayContainer<FlowLayout> colorOverlay;
-    private ButtonComponent openPicker;
-    private Color selectedColor;
 
     private ButtonComponent createButton;
 
@@ -99,7 +100,7 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
                 Positioning.absolute(0, 0)
         );
 
-        this.selectColor(this.randomColor());
+        this.selectColor(ColorUtils.randomColor());
 
         this.initializeDefaultValues();
 
@@ -107,44 +108,34 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
     }
 
     private void initializeComponents(FlowLayout rootComponent) {
-        rootComponent.surface(Surface.VANILLA_TRANSLUCENT);
+        this.mainLayout = rootComponent.childById(FlowLayout.class, "main-layout");
 
-        this.okButton = rootComponent.childById(ButtonComponent.class, "ok-button");
-        rootComponent.removeChild(okButton);
+        this.waypointName = mainLayout.childById(TextBoxComponent.class, "waypoint-name");
 
-        this.waypointName = rootComponent.childById(TextBoxComponent.class, "waypoint-name");
+        this.coordinatesX = mainLayout.childById(TextBoxComponent.class, "coordinate-x");
+        this.coordinatesY = mainLayout.childById(TextBoxComponent.class, "coordinate-y");
+        this.coordinatesZ = mainLayout.childById(TextBoxComponent.class, "coordinate-z");
 
-
-        this.coordinatesX = rootComponent.childById(TextBoxComponent.class, "coordinate-x");
-        this.coordinatesY = rootComponent.childById(TextBoxComponent.class, "coordinate-y");
-        this.coordinatesZ = rootComponent.childById(TextBoxComponent.class, "coordinate-z");
-
-
-        this.pitchTextBox = rootComponent.childById(TextBoxComponent.class, "pitch-input");
-        this.yawBTextBox = rootComponent.childById(TextBoxComponent.class, "yaw-input");
-
+        this.pitchTextBox = mainLayout.childById(TextBoxComponent.class, "pitch-input");
+        this.yawTextBox = mainLayout.childById(TextBoxComponent.class, "yaw-input");
 
         this.dimensionOptions = rootComponent.childById(FlowLayout.class, "dimension-options");
-        this.selectedDimension = rootComponent.childById(ButtonComponent.class, "selected-dimension");
+        this.selectedDimension = mainLayout.childById(ButtonComponent.class, "selected-dimension");
 
-        this.overworld = rootComponent.childById(ButtonComponent.class, "dimension-overworld");
-        this.nether = rootComponent.childById(ButtonComponent.class, "dimension-nether");
-        this.end = rootComponent.childById(ButtonComponent.class, "dimension-end");
-        this.custom = rootComponent.childById(ButtonComponent.class, "dimension-custom");
+        this.overworld = dimensionOptions.childById(ButtonComponent.class, "dimension-overworld");
+        this.nether = dimensionOptions.childById(ButtonComponent.class, "dimension-nether");
+        this.end = dimensionOptions.childById(ButtonComponent.class, "dimension-end");
+        this.custom = dimensionOptions.childById(ButtonComponent.class, "dimension-custom");
 
-        overworld.visible = false;
-        nether.visible = false;
-        end.visible = false;
-        custom.visible = false;
+        this.colorCodeTextBox = mainLayout.childById(TextBoxComponent.class, "color-code");
+        this.colorView = mainLayout.childById(BoxComponent.class, "color-view");
+        this.colorRandomButton = mainLayout.childById(ButtonComponent.class, "color-random-button");
+        this.openPicker = mainLayout.childById(ButtonComponent.class, "open-picker");
 
+        this.colorPickerOk = mainLayout.childById(ButtonComponent.class, "color-picker-ok");
+        mainLayout.removeChild(this.colorPickerOk);
 
-        this.colorCodeTextBox = rootComponent.childById(TextBoxComponent.class, "color-code");
-        this.colorView = rootComponent.childById(BoxComponent.class, "color-view");
-        this.colorRandomButton = rootComponent.childById(ButtonComponent.class, "color-random");
-        this.openPicker = rootComponent.childById(ButtonComponent.class, "open-picker");
-
-
-        this.createButton = rootComponent.childById(ButtonComponent.class, "create-button");
+        this.createButton = mainLayout.childById(ButtonComponent.class, "create-button");
         
 
     }
@@ -162,9 +153,11 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
         );
 
         this.colorPopup.child(this.colorPicker);
-        this.colorPopup.child(this.okButton);
+        this.colorPopup.child(this.colorPickerOk);
 
         this.colorOverlay = Containers.overlay(this.colorPopup);
+        this.colorOverlay.closeOnClick(false);
+
     }
 
     private void initializeDefaultValues() {
@@ -185,7 +178,6 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
         String dimensionId = client.world.getRegistryKey()
                 .getValue()
                 .toString();
-        System.out.println(dimensionId);
 
         Dimension dimension = switch (dimensionId) {
             case "minecraft:overworld" -> Dimension.OVERWORLD;
@@ -197,54 +189,77 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
             default -> Dimension.CUSTOM;
         };
 
+        overworld.visible = false;
+        nether.visible = false;
+        end.visible = false;
+        custom.visible = false;
+
+
         this.coordinatesX.text(String.valueOf(x));
         this.coordinatesY.text(String.valueOf(y));
         this.coordinatesZ.text(String.valueOf(z));
 
         this.pitchTextBox.text(String.valueOf(pitch));
-        this.yawBTextBox.text(String.valueOf(yaw));
+        this.yawTextBox.text(String.valueOf(yaw));
 
         this.selectDimension(dimension);
     }
 
     private void registerEvents(FlowLayout rootComponent) {
+        this.selectedDimension.onPress(button -> this.toggleDimensionList());
+
         overworld.onPress(button -> {
             this.selectDimension(Dimension.OVERWORLD);
+            this.toggleDimensionList();
+
         });
 
         nether.onPress(button -> {
             this.selectDimension(Dimension.NETHER);
+            this.toggleDimensionList();
         });
 
         end.onPress(button -> {
             this.selectDimension(Dimension.END);
+            this.toggleDimensionList();
         });
 
         custom.onPress(button -> {
             this.selectDimension(Dimension.CUSTOM);
-        });
-
-
-        selectedDimension.onPress(button -> {
             this.toggleDimensionList();
         });
 
 
+        colorRandomButton.onPress(button -> selectColor(ColorUtils.randomColor()));
 
-        openPicker.onPress(button -> rootComponent.child(colorOverlay));
+        openPicker.onPress(button -> {
+            rootComponent.child(colorOverlay);
+            colorPickerOk.visible = true;
 
-        okButton.onPress(button -> {
-            colorPickerVisible = false;
-            colorOverlay.remove();
-            selectColor(colorPicker.selectedColor());
         });
 
-        colorRandomButton.onPress(button -> {
-           this.selectColor(this.randomColor());
+        colorPickerOk.onPress(button -> {
+            colorPickerOk.visible = false;
+            colorOverlay.remove();
+            selectColor(colorPicker.selectedColor());
+
         });
 
 
         createButton.onPress(button -> createWaypoint());
+    }
+
+    private void selectColor(Color color) {
+        this.selectedColor = color;
+
+        colorView.color(color);
+        colorCodeTextBox.text(color.asHexString(false));
+    }
+
+    private void selectDimension(Dimension dimension) {
+        this.dimension = dimension;
+
+        selectedDimension.setMessage(Text.literal(dimension.toString() + " ▽"));
     }
 
     private void toggleDimensionList() {
@@ -267,33 +282,20 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
         custom.visible = dimensionListVisible;
     }
 
-    private void selectDimension(Dimension dimension) {
-
-        this.dimension = dimension;
-        if (dimensionListVisible) {
-            this.toggleDimensionList();
-        }
-
-        selectedDimension.setMessage(Text.literal(dimension.toString() + " ▽"));
-    }
-
-    private void selectColor(Color color) {
-        this.selectedColor = color;
-
-        colorView.color(color);
-        colorCodeTextBox.text(color.asHexString(false));
-    }
-
-    private Color randomColor() {
-        return Color.ofRgb(
-                ThreadLocalRandom.current().nextInt(0x1000000)
-        );
-    }
-
     private void createWaypoint() {
 
-        String name = waypointName.getText();
+        Waypoint waypoint = getWaypoint();
 
+        if (waypoint != null) {
+            this.waypointManager.add(waypoint);
+            this.waypointManager.save();
+        }
+
+        super.close();
+    }
+
+    private Waypoint getWaypoint() {
+        String name = waypointName.getText();
         try {
             double x = Double.parseDouble(coordinatesX.getText());
             double y = Double.parseDouble(coordinatesY.getText());
@@ -301,11 +303,10 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
 
 
             float pitch = Float.parseFloat(pitchTextBox.getText());
-            float yaw = Float.parseFloat(yawBTextBox.getText());
+            float yaw = Float.parseFloat(yawTextBox.getText());
 
 
-
-            Waypoint waypoint = new Waypoint(
+            return new Waypoint(
                     name,
                     new Location(
                             dimension,
@@ -314,19 +315,14 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
                             z,
                             pitch,
                             yaw
-
                     ),
                     selectedColor.asHexString(false),
                     true
             );
 
-            this.waypointManager.add(waypoint);
-            this.waypointManager.save();
         } catch (NumberFormatException e) {
-            return;
+            return null;
         }
-
-        super.close();
     }
 
 }

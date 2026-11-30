@@ -7,12 +7,10 @@ import com.mixplus.mods.api.storage.WaypointStorage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public class WaypointManager {
-    private final List<Waypoint> waypoints = new ArrayList<>();
+    private final Set<Waypoint> waypoints = new LinkedHashSet<>();
     private final WaypointStorage storage;
 
 
@@ -35,6 +33,10 @@ public class WaypointManager {
     }
 
     public void add(Waypoint waypoint) {
+        if (waypoint.name().isEmpty()) {
+            return;
+        }
+
         waypoints.removeIf(existing ->
                 existing.name().equals(waypoint.name()));
 
@@ -133,8 +135,19 @@ public class WaypointManager {
     }
 
     public boolean update(Waypoint old, Waypoint updated) {
-        removeByName(old.name());
-        add(updated);
+        Set<Waypoint> newSet = new LinkedHashSet<>();
+
+        for (Waypoint waypoint : waypoints) {
+            if (waypoint.name().equals(old.name())) {
+                newSet.add(updated);
+                continue;
+            }
+
+            newSet.add(waypoint);
+        }
+
+        waypoints.clear();
+        waypoints.addAll(newSet);
 
         return true;
     }
