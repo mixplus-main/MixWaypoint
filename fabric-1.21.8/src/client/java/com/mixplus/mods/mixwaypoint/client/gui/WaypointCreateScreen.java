@@ -95,13 +95,6 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
     protected void init() {
         super.init();
 
-
-        dimensionOptions.positioning(
-                Positioning.absolute(0, 0)
-        );
-
-        this.selectColor(ColorUtils.randomColor());
-
         this.initializeDefaultValues();
 
 
@@ -194,6 +187,10 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
         end.visible = false;
         custom.visible = false;
 
+        dimensionOptions.positioning(
+                Positioning.absolute(0, 0)
+        );
+
 
         this.coordinatesX.text(String.valueOf(x));
         this.coordinatesY.text(String.valueOf(y));
@@ -203,6 +200,7 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
         this.yawTextBox.text(String.valueOf(yaw));
 
         this.selectDimension(dimension);
+        this.selectColor(ColorUtils.randomColor());
     }
 
     private void registerEvents(FlowLayout rootComponent) {

@@ -1,0 +1,254 @@
+<owo-ui xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/wisp-forest/owo-lib/1.20/owo-ui.xsd">
+    <components>
+
+        <flow-layout direction="vertical">
+
+            <children>
+
+                <flow-layout direction="vertical">
+
+                    <children>
+
+                        <label>
+                            <text translate="true">screen.mixwaypoint.waypoints</text>
+                            <margins>
+                                <top>6</top>
+                                <left>6</left>
+                            </margins>
+                        </label>
+
+                        <!-- Select Dimension -->
+                        <flow-layout direction="horizontal">
+
+                            <children>
+
+                                <button id="overworld-button">
+                                    <text>Overworld</text>
+                                </button>
+
+                                <button id="nether-button">
+                                    <text>Nether</text>
+                                </button>
+
+                                <button id="end-button">
+                                    <text>The End</text>
+                                </button>
+
+                                <button id="custom-button">
+                                    <text>Custom</text>
+                                </button>
+
+                                <checkbox id="view-enabled-checkbox">
+                                    <text>Enabled</text>
+                                    <checked>true</checked>
+                                    <active>true</active>
+
+                                    <margins>
+                                        <top>1</top>
+                                        <left>120</left>
+                                    </margins>
+                                </checkbox>
+
+                            </children>
+
+                            <margins>
+                                <left>5</left>
+                            </margins>
+
+                        </flow-layout>
+
+                        <!-- Waypoint List -->
+                        <scroll direction="vertical">
+
+                            <flow-layout direction="vertical" id="waypoint-list">
+
+                                <children>
+                                </children>
+
+                            </flow-layout>
+
+                            <sizing>
+                                <vertical method="fill">50</vertical>
+                                <horizontal method="fill">40</horizontal>
+                            </sizing>
+
+                        </scroll>
+
+                        <!-- Last menu -->
+                        <flow-layout direction="horizontal">
+                            <children>
+
+                                <button id="create-button">
+                                    <text>Create</text>
+                                </button>
+
+                                <slider id="marker-size-slider">
+
+                                    <text>MarkerSize</text>
+                                    <value>3</value>
+                                    <active>true</active>
+                                    <sizing>
+                                        <horizontal method="fill">17</horizontal>
+                                        <vertical method="fixed">20</vertical>
+                                    </sizing>
+
+                                </slider>
+
+                                <checkbox id="text-shadow-checkbox">
+                                    <text>TextShadow</text>
+                                    <checked>true</checked>
+                                    <active>true</active>
+
+                                    <sizing>
+                                        <horizontal method="fill">9</horizontal>
+                                        <vertical method="fixed">20</vertical>
+                                    </sizing>
+
+                                    <margins>
+                                        <top>2</top>
+                                    </margins>
+
+                                </checkbox>
+
+                                <checkbox id="background-checkbox">
+                                    <text>Background</text>
+                                    <checked>false</checked>
+                                    <active>true</active>
+                                    <sizing>
+                                        <horizontal method="fill">9</horizontal>
+                                        <vertical method="fixed">20</vertical>
+                                    </sizing>
+
+                                    <margins>
+                                        <top>2</top>
+                                    </margins>
+
+                                </checkbox>
+
+                            </children>
+
+                        </flow-layout>
+
+                    </children>
+
+                    <surface>
+                        <panel dark="true"/>
+                    </surface>
+
+                </flow-layout>
+
+            </children>
+
+            <surface>
+                <vanilla-translucent/>
+            </surface>
+
+            <padding>
+                <all>10</all>
+            </padding>
+
+            <horizontal-alignment>center</horizontal-alignment>
+            <vertical-alignment>center</vertical-alignment>
+
+        </flow-layout>
+
+    </components>
+
+    <templates>
+
+        <template name="waypoint-row">
+
+            <flow-layout direction="horizontal">
+
+                <children>
+
+                    <box id="waypoint-color">
+
+                        <color>#27F130</color>
+
+                        <sizing>
+                            <horizontal method="fixed">20</horizontal>
+                            <vertical method="fixed">20</vertical>
+                        </sizing>
+
+                        <fill>true</fill>
+
+                        <margins>
+                            <top>2</top>
+                        </margins>
+
+                    </box>
+
+                    <label id="waypoint-name">
+                        <text>Test Waypoint</text>
+
+                        <sizing>
+                            <horizontal method="fill">55</horizontal>
+                        </sizing>
+                        <margins>
+                            <left>5</left>
+                            <top>7</top>
+                        </margins>
+
+                    </label>
+
+                    <button id="teleport-button">
+
+                        <text>Teleport</text>
+
+                        <margins>
+                            <left>5</left>
+                            <top>2</top>
+                        </margins>
+
+                    </button>
+
+                    <button id="edit-button">
+                        <text>Edit</text>
+
+                        <margins>
+                            <top>2</top>
+                        </margins>
+                    </button>
+
+                    <button id="delete-button">
+                        <text>Delete</text>
+
+                        <margins>
+                            <top>2</top>
+                        </margins>
+                    </button>
+
+                    <checkbox id="enabled">
+                        <checked>true</checked>
+                        <active>true</active>
+
+                        <margins>
+                            <top>2</top>
+                            <left>2</left>
+                        </margins>
+
+                    </checkbox>
+
+                </children>
+
+                <sizing>
+                    <horizontal method="fill">100</horizontal>
+                </sizing>
+
+                <surface>
+                    <panel dark="true"/>
+                </surface>
+
+                <padding>
+                    <all>5</all>
+                </padding>
+
+            </flow-layout>
+
+        </template>
+
+    </templates>
+
+</owo-ui>

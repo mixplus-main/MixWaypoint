@@ -173,6 +173,10 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
         end.visible = false;
         custom.visible = false;
 
+        dimensionOptions.positioning(
+                Positioning.absolute(0, 0)
+        );
+
         //Location setup
         this.coordinatesX.text(String.valueOf(location.x()));
         this.coordinatesY.text(String.valueOf(location.y()));

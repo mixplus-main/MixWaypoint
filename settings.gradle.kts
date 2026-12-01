@@ -10,3 +10,4 @@ pluginManagement {
 
 include("common")
 include(":fabric-1.21.8")
+include(":fabric-1.21.11")
