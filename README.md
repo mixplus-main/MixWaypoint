@@ -16,9 +16,9 @@ A simple and customizable waypoint mod for Minecraft.
 ## Supported Versions
 
 | Minecraft Version | Mod Loader |
-|---|---|
-| 1.21.8 | Fabric |
-| 1.21.11 | Fabric |
+|-------------------|------------|
+| 1.21.8            | Fabric     |
+| 1.21.11           | Fabric     |
 
 ## Requirements
 
@@ -32,7 +32,7 @@ MixWaypoint uses owo-lib.
 
 If owo-lib is not installed, **MixWaypoint's built-in owo-sentinel** will display an installation prompt when the game starts.
 
-Click the install button to install owo-lib automatically, then restart Minecraft to apply the changes.
+Click the installation button to install owo-lib automatically, then restart Minecraft to apply the changes.
 
 No manual installation is required.
 
@@ -57,7 +57,7 @@ Waypoint and settings data are stored in JSON format.
 
 ## License
 
-Copyright (c) 2026 MixPlus
+Copyright © 2026 MixPlus
 
 All rights reserved.
 
