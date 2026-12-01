@@ -9,11 +9,11 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
-public class KeyBindManager implements KeyBindings {
+public class KeyBindsImpl implements KeyBindings {
     private KeyBinding openWaypoints;
     private KeyBinding createWaypoint;
 
-    public KeyBindManager() {}
+    public KeyBindsImpl() {}
 
 
     @Override

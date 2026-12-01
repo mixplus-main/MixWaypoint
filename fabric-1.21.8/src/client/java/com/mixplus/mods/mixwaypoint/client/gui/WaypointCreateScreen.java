@@ -1,12 +1,11 @@
 package com.mixplus.mods.mixwaypoint.client.gui;
 
 
-
-import com.mixplus.mods.api.manager.WaypointManager;
 import com.mixplus.mods.api.model.Dimension;
 
 import com.mixplus.mods.api.model.Location;
 import com.mixplus.mods.api.model.Waypoint;
+import com.mixplus.mods.api.storage.WaypointStorage;
 import com.mixplus.mods.mixwaypoint.client.MixwaypointClient;
 import com.mixplus.mods.mixwaypoint.client.util.ColorUtils;
 import io.wispforest.owo.ui.base.BaseUIModelScreen;
@@ -23,11 +22,10 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-import java.util.concurrent.ThreadLocalRandom;
 
 
 public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
-    private final WaypointManager waypointManager;
+    private final WaypointStorage waypointStorage;
 
     private FlowLayout mainLayout;
 
@@ -78,7 +76,7 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
                 )
         );
 
-        this.waypointManager = MixwaypointClient.getWaypointManager();
+        this.waypointStorage = MixwaypointClient.getWaypointStorage();
 
     }
 
@@ -285,8 +283,8 @@ public class WaypointCreateScreen extends BaseUIModelScreen<FlowLayout> {
         Waypoint waypoint = getWaypoint();
 
         if (waypoint != null) {
-            this.waypointManager.add(waypoint);
-            this.waypointManager.save();
+            this.waypointStorage.add(waypoint);
+            this.waypointStorage.save();
         }
 
         super.close();

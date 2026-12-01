@@ -1,9 +1,8 @@
 package com.mixplus.mods.mixwaypoint.client.render;
 
-
-import com.mixplus.mods.api.manager.WaypointManager;
 import com.mixplus.mods.api.model.Waypoint;
 import com.mixplus.mods.api.storage.SettingsStorage;
+import com.mixplus.mods.api.storage.WaypointStorage;
 import com.mixplus.mods.mixwaypoint.client.MixwaypointClient;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -18,7 +17,7 @@ import net.minecraft.util.math.Vec3d;
 
 
 public class WaypointHudRenderer {
-    private static final WaypointManager waypointManager = MixwaypointClient.getWaypointManager();
+    private static final WaypointStorage waypointStorage = MixwaypointClient.getWaypointStorage();
     private static final SettingsStorage settingsStorage = MixwaypointClient.getSettingsStorage();
 
     public static void register() {
@@ -48,7 +47,7 @@ public class WaypointHudRenderer {
         double scale = 1.0;
         int markerSize = settingsStorage.getMarkerSize();
 
-        for (Waypoint waypoint : waypointManager.getAll()) {
+        for (Waypoint waypoint : waypointStorage.getWaypoints()) {
             if (!waypoint.enabled()) {
                 continue;
             }

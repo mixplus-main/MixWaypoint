@@ -1,10 +1,10 @@
 package com.mixplus.mods.mixwaypoint.client.gui;
 
-import com.mixplus.mods.api.manager.WaypointManager;
 import com.mixplus.mods.api.model.Dimension;
 import com.mixplus.mods.api.model.Location;
 import com.mixplus.mods.api.model.Waypoint;
 import com.mixplus.mods.api.storage.SettingsStorage;
+import com.mixplus.mods.api.storage.WaypointStorage;
 import com.mixplus.mods.mixwaypoint.client.MixwaypointClient;
 
 import io.wispforest.owo.ui.base.BaseUIModelScreen;
@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
 public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
-    private final WaypointManager waypointManager;
+    private final WaypointStorage waypointStorage;
     private final SettingsStorage settingsStorage;
 
     private FlowLayout waypointList;
@@ -54,9 +54,9 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
         );
 
 
-        this.waypointManager = MixwaypointClient.getWaypointManager();
-        this.waypointManager.load();
-        this.waypoints.addAll(waypointManager.getAll());
+        this.waypointStorage = MixwaypointClient.getWaypointStorage();
+        this.waypointStorage.load();
+        this.waypoints.addAll(waypointStorage.getWaypoints());
 
         this.settingsStorage = MixwaypointClient.getSettingsStorage();
 
@@ -161,11 +161,11 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
     }
 
     private void refreshWaypointList() {
-        this.waypointManager.load();
+        this.waypointStorage.load();
 
         this.waypoints.clear();
         this.waypoints.addAll(
-                waypointManager.getAll().stream()
+                waypointStorage.getWaypoints().stream()
                         .filter(waypoint ->
                                 waypoint.location().dimension() == filteredDimension
                         )
@@ -234,16 +234,16 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
 
 
 
-                        waypointManager.remove(waypoint);
-                        waypointManager.save();
+                        waypointStorage.remove(waypoint);
+                        waypointStorage.save();
                         this.refreshWaypointList();
                         lastDeleteButtonClick.set(System.currentTimeMillis());
                     });
 
             row.childById(CheckboxComponent.class, "enabled")
                     .onChanged(value -> {
-                        waypointManager.setEnabled(waypoint.name(), value);
-                        waypointManager.save();
+                        waypointStorage.setEnabled(waypoint.name(), value);
+                        waypointStorage.save();
 
                     })
                     .checked(waypoint.enabled());

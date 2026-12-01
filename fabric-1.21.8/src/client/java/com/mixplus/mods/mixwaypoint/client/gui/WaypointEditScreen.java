@@ -1,10 +1,10 @@
 package com.mixplus.mods.mixwaypoint.client.gui;
 
-import com.mixplus.mods.api.manager.WaypointManager;
 import com.mixplus.mods.api.model.Dimension;
 import com.mixplus.mods.api.model.Location;
 import com.mixplus.mods.api.model.Waypoint;
 
+import com.mixplus.mods.api.storage.WaypointStorage;
 import com.mixplus.mods.mixwaypoint.client.MixwaypointClient;
 import com.mixplus.mods.mixwaypoint.client.util.ColorUtils;
 import io.wispforest.owo.ui.base.BaseUIModelScreen;
@@ -21,7 +21,7 @@ import net.minecraft.util.Identifier;
 
 
 public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
-    private final WaypointManager waypointManager;
+    private final WaypointStorage waypointStorage;
     private final Waypoint waypoint;
 
     private FlowLayout mainLayout;
@@ -78,7 +78,7 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
                 )
         );
 
-        this.waypointManager = MixwaypointClient.getWaypointManager();
+        this.waypointStorage = MixwaypointClient.getWaypointStorage();
         this.waypoint = waypoint;
     }
 
@@ -276,8 +276,8 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
         Waypoint updated = getWaypoint();
 
         if (!waypoint.equals(updated)) {
-            this.waypointManager.update(this.waypoint, updated);
-            this.waypointManager.save();
+            this.waypointStorage.update(this.waypoint, updated);
+            this.waypointStorage.save();
         }
 
         super.close();

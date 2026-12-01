@@ -10,9 +10,9 @@ import java.lang.reflect.Type;
 import java.nio.file.Path;
 import java.util.*;
 
-public class FileWaypointStorage extends FileStorage<List<Waypoint>> implements WaypointStorage {
+public class FileWaypointStorage extends FileStorage<Set<Waypoint>> implements WaypointStorage {
     private static final Type type =
-            new TypeToken<List<Waypoint>>() {}.getType();
+            new TypeToken<Set<Waypoint>>() {}.getType();
 
     private final Path path;
 
@@ -23,13 +23,13 @@ public class FileWaypointStorage extends FileStorage<List<Waypoint>> implements 
     }
 
 
-    private List<Waypoint> waypoints = new ArrayList<>();
+    private Set<Waypoint> waypoints = new LinkedHashSet<>();
 
     @Override
     public void load() {
         try {
-            List<Waypoint> loaded = loadFile(path);
-            waypoints = loaded != null ? loaded : new ArrayList<>();
+            Set<Waypoint> loaded = loadFile(path);
+            waypoints = loaded != null ? loaded : new LinkedHashSet<>();
         } catch (IOException e) {
             throw new UncheckedIOException("Failed to load: " + path, e);
         }
@@ -45,12 +45,72 @@ public class FileWaypointStorage extends FileStorage<List<Waypoint>> implements 
     }
 
     @Override
-    public void setWaypoints(Set<Waypoint> waypoints) {
-        this.waypoints = new ArrayList<>(waypoints);
+    public void add(Waypoint waypoint) {
+        if (waypoint.name().isEmpty()) {
+            return;
+        }
+
+        waypoints.removeIf(existing ->
+                existing.name().equals(waypoint.name()));
+
+        waypoints.add(waypoint);
     }
 
     @Override
-    public List<Waypoint> getWaypoints() {
+    public void remove(Waypoint waypoint) {
+        this.waypoints.remove(waypoint);
+    }
+
+    @Override
+    public void setEnabled(String name, boolean enabled) {
+        Optional<Waypoint> optional = findByName(name);
+
+        if (optional.isEmpty()) {
+            return;
+        }
+
+        Waypoint old = optional.get();
+        Waypoint updated = new Waypoint(
+                old.name(),
+                old.location(),
+                old.color(),
+                enabled
+        );
+
+        this.update(old, updated);
+    }
+
+    @Override
+    public void update(Waypoint old, Waypoint updated) {
+        Set<Waypoint> newSet = new LinkedHashSet<>();
+
+        for (Waypoint waypoint : waypoints) {
+            if (waypoint.name().equals(old.name())) {
+                newSet.add(updated);
+                continue;
+            }
+
+            newSet.add(waypoint);
+        }
+
+        waypoints.clear();
+        waypoints.addAll(newSet);
+    }
+
+    @Override
+    public Optional<Waypoint> findByName(String name) {
+        return waypoints.stream()
+                .filter(waypoint -> waypoint.name().equals(name))
+                .findFirst();
+    }
+
+    @Override
+    public void setWaypoints(Set<Waypoint> waypoints) {
+        this.waypoints = new LinkedHashSet<>(waypoints);
+    }
+
+    @Override
+    public Set<Waypoint> getWaypoints() {
         return this.waypoints;
     }
 
