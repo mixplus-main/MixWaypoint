@@ -1,10 +1,10 @@
 allprojects {
-    version = rootProject.property("mod_version")!!
     group = rootProject.property("maven_group")!!
 
 }
 
 subprojects {
+    version = "${rootProject.findProperty("mod_version")}-${findProperty("yarn_mappings")}"
 
     repositories {
         maven {

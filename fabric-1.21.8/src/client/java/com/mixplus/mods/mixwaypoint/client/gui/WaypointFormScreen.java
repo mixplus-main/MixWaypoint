@@ -1,9 +1,9 @@
 package com.mixplus.mods.mixwaypoint.client.gui;
 
+import com.mixplus.mods.api.FormMode;
 import com.mixplus.mods.api.model.Dimension;
 import com.mixplus.mods.api.model.Location;
 import com.mixplus.mods.api.model.Waypoint;
-
 import com.mixplus.mods.api.storage.WaypointStorage;
 import com.mixplus.mods.mixwaypoint.client.MixwaypointClient;
 import com.mixplus.mods.mixwaypoint.client.util.ColorUtils;
@@ -15,17 +15,20 @@ import io.wispforest.owo.ui.container.OverlayContainer;
 import io.wispforest.owo.ui.core.Color;
 import io.wispforest.owo.ui.core.Positioning;
 import io.wispforest.owo.ui.core.Sizing;
-
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
+import java.util.Objects;
 
-public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
-    private final WaypointStorage waypointStorage;
+public class WaypointFormScreen extends BaseUIModelScreen<FlowLayout> {
+    private final FormMode mode;
     private final Waypoint waypoint;
 
-    private FlowLayout mainLayout;
+    private final WaypointStorage waypointStorage;
 
+    //Title Label
     private LabelComponent titleLabel;
 
     //Name
@@ -58,28 +61,35 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
     private ButtonComponent colorRandomButton;
     private ButtonComponent openPicker;
 
-    //Color Layout
-    private FlowLayout colorPopup;
     private ColorPickerComponent colorPicker;
     private ButtonComponent colorPickerOk;
     private OverlayContainer<FlowLayout> colorOverlay;
 
-    //Save
-    private ButtonComponent saveButton;
+    private ButtonComponent completionButton;
 
-
-
-
-    public WaypointEditScreen(Waypoint waypoint) {
+    public WaypointFormScreen(FormMode mode, Waypoint waypoint) {
         super(
                 FlowLayout.class,
                 DataSource.asset(
-                        Identifier.of("mixwaypoint", "waypoint_edit")
+                        Identifier.of("mixwaypoint", "waypoint_form")
                 )
         );
 
+        this.mode = Objects.requireNonNull(mode);
+
+        if (mode == FormMode.EDIT) {
+            this.waypoint = Objects.requireNonNull(waypoint);
+        } else {
+            this.waypoint = waypoint;
+        }
+
         this.waypointStorage = MixwaypointClient.getWaypointStorage();
-        this.waypoint = waypoint;
+
+    }
+
+    public WaypointFormScreen(FormMode mode) {
+        this(mode, null);
+
     }
 
 
@@ -88,7 +98,6 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
         this.initializeComponents(rootComponent);
         this.initializeColorPicker();
         this.registerEvents(rootComponent);
-
 
     }
 
@@ -102,8 +111,8 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
     }
 
     private void initializeComponents(FlowLayout rootComponent) {
-
-        this.mainLayout = rootComponent.childById(FlowLayout.class, "main-layout");
+        //Main Layout
+        FlowLayout mainLayout = rootComponent.childById(FlowLayout.class, "main-layout");
 
         this.titleLabel = mainLayout.childById(LabelComponent.class, "title-label");
 
@@ -132,8 +141,7 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
         this.colorPickerOk = mainLayout.childById(ButtonComponent.class, "color-picker-ok");
         mainLayout.removeChild(this.colorPickerOk);
 
-        this.saveButton = mainLayout.childById(ButtonComponent.class, "save-button");
-
+        this.completionButton = mainLayout.childById(ButtonComponent.class, "completion-button");
 
     }
 
@@ -144,51 +152,17 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
                 Sizing.fixed(100)
         );
 
-        this.colorPopup = Containers.verticalFlow(
+        //Color Layout
+        FlowLayout colorPopup = Containers.verticalFlow(
                 Sizing.fixed(220),
                 Sizing.fixed(140)
         );
 
-        this.colorPopup.child(this.colorPicker);
-        this.colorPopup.child(this.colorPickerOk);
+        colorPopup.child(this.colorPicker);
+        colorPopup.child(this.colorPickerOk);
 
-        this.colorOverlay = Containers.overlay(this.colorPopup);
+        this.colorOverlay = Containers.overlay(colorPopup);
         this.colorOverlay.closeOnClick(false);
-
-
-    }
-
-    private void initializeDefaultValues() {
-
-        this.titleLabel.text(Text.literal("Edit Waypoint: " + waypoint.name()));
-
-        this.waypointName.text(waypoint.name());
-
-        Location location = waypoint.location();
-
-        selectDimension(location.dimension());
-
-        overworld.visible = false;
-        nether.visible = false;
-        end.visible = false;
-        custom.visible = false;
-
-        dimensionOptions.positioning(
-                Positioning.absolute(0, 0)
-        );
-
-        //Location setup
-        this.coordinatesX.text(String.valueOf(location.x()));
-        this.coordinatesY.text(String.valueOf(location.y()));
-        this.coordinatesZ.text(String.valueOf(location.z()));
-
-        //direction
-        this.pitchTextBox.text(String.valueOf(location.pitch()));
-        this.yawTextBox.text(String.valueOf(location.yaw()));
-
-        //Color
-        this.selectColor(ColorUtils.intAsColor(waypoint.colorAsInt()));
-
 
     }
 
@@ -217,7 +191,7 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
         });
 
 
-        colorRandomButton.onPress(button -> selectColor(ColorUtils.randomColor()));
+        colorRandomButton.onPress(button -> this.selectColor(ColorUtils.randomColor()));
 
         openPicker.onPress(button -> {
             rootComponent.child(colorOverlay);
@@ -228,28 +202,120 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
         colorPickerOk.onPress(button -> {
             colorPickerOk.visible = false;
             colorOverlay.remove();
-            selectColor(colorPicker.selectedColor());
+            this.selectColor(colorPicker.selectedColor());
 
         });
 
 
-        saveButton.onPress(button -> saveWaypoint());
 
+
+        completionButton.onPress(button -> {
+            switch (mode) {
+                case EDIT -> this.editWaypoint();
+
+                case CREATE -> this.createWaypoint();
+            }
+        });
+    }
+
+    private void initializeDefaultValues() {
+        MinecraftClient client = MinecraftClient.getInstance();
+        ClientPlayerEntity player = client.player;
+
+        if (player == null || client.world == null) {
+            return;
+        }
+
+
+        String name;
+
+        double x;
+        double y;
+        double z;
+
+        float pitch;
+        float yaw;
+
+        Dimension dimension;
+
+        Color color;
+
+        switch(mode) {
+            case EDIT -> {
+                name = waypoint.name();
+
+                Location location = waypoint.location();
+
+                x = location.x();
+                y = location.y();
+                z = location.z();
+
+                pitch = location.pitch();
+                yaw = location.yaw();
+
+                dimension = location.dimension();
+
+                color = ColorUtils.intAsColor(
+                        waypoint.colorAsInt()
+                );
+
+            }
+
+            case CREATE -> {
+                name = "";
+
+                x = player.getX();
+                y = player.getY();
+                z = player.getZ();
+
+                pitch = player.getPitch();
+                yaw = player.getYaw();
+
+                dimension = Dimension.getById(
+                        client.world.getRegistryKey().getValue().toString()
+                );
+
+                color = ColorUtils.randomColor();
+            }
+
+            default -> throw new IllegalStateException(
+                    "Unsupported form mode: " + mode
+            );
+        }
+
+
+        overworld.visible = false;
+        nether.visible = false;
+        end.visible = false;
+        custom.visible = false;
+
+        dimensionOptions.positioning(
+                Positioning.absolute(0, 0)
+        );
+
+        String title = switch (mode) {
+            case EDIT -> mode.getTitle() + waypoint.name();
+            case CREATE -> mode.getTitle();
+        };
+
+        this.titleLabel.text(Text.literal(title));
+
+        this.waypointName.text(name);
+
+        this.coordinatesX.text(String.valueOf(x));
+        this.coordinatesY.text(String.valueOf(y));
+        this.coordinatesZ.text(String.valueOf(z));
+
+        this.pitchTextBox.text(String.valueOf(pitch));
+        this.yawTextBox.text(String.valueOf(yaw));
+
+        this.selectDimension(dimension);
+        this.selectColor(color);
+
+        this.completionButton.setMessage(Text.literal(mode.getCompletionMessage()));
 
     }
 
-    private void selectColor(Color color) {
-        this.selectedColor = color;
-
-        colorView.color(color);
-        colorCodeTextBox.text(color.asHexString(false));
-    }
-
-    private void selectDimension(Dimension dimension) {
-        this.dimension = dimension;
-
-        selectedDimension.setMessage(Text.literal(dimension.toString() + " ▽"));
-    }
 
     private void toggleDimensionList() {
         this.dimensionListVisible = !dimensionListVisible;
@@ -269,10 +335,38 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
         nether.visible = dimensionListVisible;
         end.visible = dimensionListVisible;
         custom.visible = dimensionListVisible;
+
     }
 
-    private void saveWaypoint() {
+    private void selectDimension(Dimension dimension) {
+        this.dimension = dimension;
 
+        selectedDimension.setMessage(Text.literal(dimension.toString() + " ▽"));
+
+    }
+
+    private void selectColor(Color color) {
+        this.selectedColor = color;
+
+        colorView.color(color);
+        colorCodeTextBox.text(color.asHexString(false));
+
+    }
+
+
+    private void createWaypoint() {
+        Waypoint waypoint = getWaypoint();
+
+        if (waypoint != null) {
+            this.waypointStorage.add(waypoint);
+            this.waypointStorage.save();
+        }
+
+        super.close();
+
+    }
+
+    private void editWaypoint() {
         Waypoint updated = getWaypoint();
 
         if (!waypoint.equals(updated)) {
@@ -281,6 +375,7 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
         }
 
         super.close();
+
     }
 
     private Waypoint getWaypoint() {
@@ -294,6 +389,11 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
             float pitch = Float.parseFloat(pitchTextBox.getText());
             float yaw = Float.parseFloat(yawTextBox.getText());
 
+            boolean enabled = switch (mode) {
+                case EDIT -> waypoint.enabled();
+
+                default -> true;
+            };
 
             return new Waypoint(
                     name,
@@ -306,11 +406,12 @@ public class WaypointEditScreen extends BaseUIModelScreen<FlowLayout> {
                             yaw
                     ),
                     selectedColor.asHexString(false),
-                    waypoint.enabled()
+                    enabled
             );
 
         } catch (NumberFormatException e) {
             return waypoint;
         }
     }
+
 }

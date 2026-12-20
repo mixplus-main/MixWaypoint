@@ -1,5 +1,6 @@
 package com.mixplus.mods.mixwaypoint.client.gui;
 
+import com.mixplus.mods.api.FormMode;
 import com.mixplus.mods.api.model.Dimension;
 import com.mixplus.mods.api.model.Location;
 import com.mixplus.mods.api.model.Waypoint;
@@ -16,6 +17,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -141,7 +143,9 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
 
         });
 
-        this.createButton.onPress(button -> MinecraftClient.getInstance().setScreen(new WaypointCreateScreen()));
+        this.createButton.onPress(button -> MinecraftClient.getInstance()
+                .setScreen(new WaypointFormScreen(FormMode.CREATE))
+        );
 
         this.textShadowCheckbox.onChanged(value -> {
             settingsStorage.setTextShadow(value);
@@ -206,15 +210,13 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
 
             // Button
             row.childById(ButtonComponent.class, "teleport-button")
-                    .onPress(button -> {
-                        this.teleport(waypoint);
-                    });
+                    .onPress(button -> this.teleport(waypoint));
 
 
             row.childById(ButtonComponent.class, "edit-button")
                     .onPress(button -> {
                         MinecraftClient client = MinecraftClient.getInstance();
-                        client.setScreen(new WaypointEditScreen(waypoint));
+                        client.setScreen(new WaypointFormScreen(FormMode.EDIT, waypoint));
                     });
 
 
@@ -278,11 +280,14 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
             return;
         }
 
-        String execute = switch (location.dimension()) {
-            case OVERWORLD, NETHER, END -> "execute in $dimension$ run"
-                    .replace("$dimension$", location.dimension().getId());
 
+        client.getNetworkHandler().sendChatCommand(getCommand(location));
+    }
+
+    private static @NotNull String getCommand(Location location) {
+        String execute = switch (location.dimension()) {
             case CUSTOM -> "";
+            default -> "execute in " + location.dimension().getId() + " run";
         };
 
         String tp = " tp @s $x$ $y$ $z$ $yaw$ $pitch$"
@@ -292,9 +297,7 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
                 .replace("$yaw$", String.valueOf(location.yaw()))
                 .replace("$pitch$", String.valueOf(location.pitch()));
 
-        String command = execute + tp;
-
-
-        client.getNetworkHandler().sendChatCommand(command);
+        return execute + tp;
     }
 }
+

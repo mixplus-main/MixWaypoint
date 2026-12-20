@@ -1,12 +1,14 @@
 package com.mixplus.mods.mixwaypoint.client.input;
 
+import com.mixplus.mods.api.FormMode;
 import com.mixplus.mods.api.KeyBindings;
-import com.mixplus.mods.mixwaypoint.client.gui.WaypointCreateScreen;
+import com.mixplus.mods.mixwaypoint.client.gui.WaypointFormScreen;
 import com.mixplus.mods.mixwaypoint.client.gui.WaypointScreen;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+
 import org.lwjgl.glfw.GLFW;
 
 public class KeyBindsImpl implements KeyBindings {
@@ -42,7 +44,7 @@ public class KeyBindsImpl implements KeyBindings {
             }
 
             if (this.wasCreateWaypointPressed()) {
-                client.setScreen(new WaypointCreateScreen());
+                client.setScreen(new WaypointFormScreen(FormMode.CREATE));
             }
         });
     }

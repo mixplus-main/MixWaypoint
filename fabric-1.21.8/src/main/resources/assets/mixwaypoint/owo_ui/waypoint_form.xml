@@ -1,18 +1,21 @@
 <owo-ui xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/wisp-forest/owo-lib/1.20/owo-ui.xsd">
     <components>
-
         <flow-layout direction="vertical">
 
             <children>
 
-                <!-- Main layout -->
                 <flow-layout direction="vertical" id="main-layout">
 
                     <children>
 
                         <label id="title-label">
-                            <text>Edit Waypoint</text>
+                            <text translate="true">screen.mixwaypoint.create</text>
+
+                            <margins>
+                                <top>6</top>
+                                <left>6</left>
+                            </margins>
                         </label>
 
                         <!-- Name -->
@@ -218,16 +221,12 @@
                                             <sizing>
 
                                                 <horizontal method="fixed">20</horizontal>
-                                                <vertical method="fixed">22</vertical>
+                                                <vertical method="fixed">20</vertical>
 
                                             </sizing>
 
                                             <color>#55AAFF</color>
                                             <fill>true</fill>
-
-                                            <margins>
-                                                <top>1</top>
-                                            </margins>
 
                                         </box>
 
@@ -237,7 +236,7 @@
 
                                             <sizing>
                                                 <horizontal method="fixed">78</horizontal>
-                                                <vertical method="fixed">22</vertical>
+                                                <vertical method="fixed">20</vertical>
                                             </sizing>
 
                                             <padding>
@@ -250,12 +249,12 @@
                                             <text>Random</text>
                                             <sizing>
                                                 <horizontal method="fixed">50</horizontal>
-                                                <vertical method="fixed">22</vertical>
+                                                <vertical method="fixed">20</vertical>
                                             </sizing>
 
-                                            <margins>
-                                                <top>2</top>
-                                            </margins>
+                                            <padding>
+                                                <all>5</all>
+                                            </padding>
                                         </button>
 
                                     </children>
@@ -293,9 +292,9 @@
 
                         </flow-layout>
 
-                        <!-- Save Button -->
-                        <button id="save-button">
-                            <text>Save</text>
+                        <!-- Completion Button -->
+                        <button id="completion-button">
+                            <text>Create</text>
 
                             <sizing>
                                 <horizontal method="fixed">150</horizontal>
@@ -331,10 +330,6 @@
                     <surface>
                         <panel dark="true"/>
                     </surface>
-
-                    <padding>
-                        <all>10</all>
-                    </padding>
 
                 </flow-layout>
 

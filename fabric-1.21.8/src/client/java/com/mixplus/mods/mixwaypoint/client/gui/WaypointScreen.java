@@ -1,5 +1,6 @@
 package com.mixplus.mods.mixwaypoint.client.gui;
 
+import com.mixplus.mods.api.FormMode;
 import com.mixplus.mods.api.model.Dimension;
 import com.mixplus.mods.api.model.Location;
 import com.mixplus.mods.api.model.Waypoint;
@@ -140,7 +141,9 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
 
         });
 
-        this.createButton.onPress(button -> MinecraftClient.getInstance().setScreen(new WaypointCreateScreen()));
+        this.createButton.onPress(button -> MinecraftClient.getInstance()
+                .setScreen(new WaypointFormScreen(FormMode.CREATE))
+        );
 
         this.textShadowCheckbox.onChanged(value -> {
             settingsStorage.setTextShadow(value);
@@ -205,15 +208,13 @@ public final class WaypointScreen extends BaseUIModelScreen<FlowLayout> {
 
             // Button
             row.childById(ButtonComponent.class, "teleport-button")
-                    .onPress(button -> {
-                        this.teleport(waypoint);
-                    });
+                    .onPress(button -> this.teleport(waypoint));
 
 
             row.childById(ButtonComponent.class, "edit-button")
                     .onPress(button -> {
                         MinecraftClient client = MinecraftClient.getInstance();
-                        client.setScreen(new WaypointEditScreen(waypoint));
+                        client.setScreen(new WaypointFormScreen(FormMode.EDIT, waypoint));
                     });
 
 
